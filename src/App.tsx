@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faArrowRight, faBookOpen, faCompass, faForwardStep, faMap, faMapLocationDot, faMagnifyingGlass, faCircleInfo, faXmark } from '@fortawesome/free-solid-svg-icons'
 import 'leaflet/dist/leaflet.css'
 import './App.css'
 import { loadBoundaries, boundarySources } from './lib/geography/boundaries'
@@ -375,7 +377,7 @@ function App() {
         {loading && <div className={`map-state${preloadedRef.current ? '' : ' map-loading-intro'}`}><span>PHILIPPINE GEOBASE</span><strong>{preloadedRef.current ? `LOADING ${levelLabels[loadingLevel].toUpperCase()}` : 'LOADING PHILIPPINE COORDINATES'}</strong><small>PSGC · ADMINISTRATIVE BOUNDARY DATA</small></div>}
         {error && <div className="map-state error">{error}</div>}
         <div className="map-scale">DRAG TO PAN · SCROLL TO ZOOM</div>
-        <button className="atlas-info-button" aria-label="About this atlas and navigation" title="Atlas information" onClick={() => setInfoOpen(true)}>i</button>
+        <button className="atlas-info-button" aria-label="About this atlas and navigation" title="Atlas information" onClick={() => setInfoOpen(true)}><FontAwesomeIcon icon={faCircleInfo} aria-hidden="true" /></button>
       </div>
     </section>
     {detailSideOpen && selectedPlace && (selectedPlaceLevel === 'barangay' || selectedPlaceLevel === 'municipality') && <aside className="place-sidecard" aria-label={`${selectedPlaceLevel} details`}>
@@ -393,35 +395,35 @@ function App() {
     <footer className="map-footer"><span>PHILIPPINE GEOBASE</span><span>Click a region, province, or city to explore.</span></footer>
     {infoOpen && <div className="atlas-info-backdrop" onClick={() => setInfoOpen(false)}>
       <section className="atlas-info-dialog" role="dialog" aria-modal="true" aria-labelledby="atlas-info-title" onClick={(event) => event.stopPropagation()}>
-        <div className="atlas-info-heading"><div><span>FIELD GUIDE · PSGC</span><h2 id="atlas-info-title">Using the atlas</h2></div><button aria-label="Close information" onClick={() => setInfoOpen(false)}>×</button></div>
+        <div className="atlas-info-heading"><h2 id="atlas-info-title">About this atlas</h2><button aria-label="Close information" onClick={() => setInfoOpen(false)}><FontAwesomeIcon icon={faXmark} aria-hidden="true" /></button></div>
+        <p className="atlas-info-intro">A public-data field guide to the Philippine archipelago. Browse administrative boundaries from region to barangay, find places in their geographic hierarchy, and read the PSGC codes attached to each boundary.</p>
+        <h3 className="atlas-info-section-title">Choose a path through the map</h3>
         <ol className="atlas-instructions">
-          <li><b>Choose a region</b><span>Click a region to open its provinces.</span></li>
-          <li><b>Find a city or municipality</b><span>Choose a province, or use Cities / Municipalities to browse the selected region.</span></li>
-          <li><b>Explore barangays</b><span>Select a city, then choose Explore Barangays in its place record.</span></li>
-          <li><b>Read a boundary</b><span>Hover for its name and PSGC code. Pan by dragging and zoom with the scroll wheel.</span></li>
+          <li><FontAwesomeIcon className="atlas-instruction-icon" icon={faMap} aria-hidden="true" /><b>Choose</b><span>Select a region to see its provinces and administrative boundaries.</span></li>
+          <li><FontAwesomeIcon className="atlas-instruction-icon" icon={faMagnifyingGlass} aria-hidden="true" /><b>Find</b><span>Open a province or use Cities / Municipalities to narrow the selected region.</span></li>
+          <li><FontAwesomeIcon className="atlas-instruction-icon" icon={faCompass} aria-hidden="true" /><b>Explore</b><span>Choose a city or municipality, then open its barangays from the place details.</span></li>
+          <li><FontAwesomeIcon className="atlas-instruction-icon" icon={faBookOpen} aria-hidden="true" /><b>Read</b><span>Hover over a boundary to see its name and PSGC code. Drag to pan and scroll to zoom.</span></li>
         </ol>
+        <h3 className="atlas-info-section-title">Purpose &amp; data</h3>
+        <p className="atlas-info-purpose">The atlas brings public boundary geometry and geographic classifications together in an interactive reference. It is intended for exploration and learning, not as a substitute for official records or legal boundary determinations.</p>
         <div className="atlas-credits">
-          <div><span>BOUNDARY GEOJSON</span><a href="https://github.com/bendlikeabamboo/barangay-boundaries-repository" target="_blank" rel="noreferrer">Manuel Balmeo · Barangay Boundaries Repository</a><small>PSGC snapshot {boundarySources.version}; polygons derived from NAMRIA shapefiles and enriched with PSA PSGC data. Repository code: MIT.</small></div>
-          <div><span>LIVE PSGC LOOKUP API</span><a href="https://psgc.cloud/" target="_blank" rel="noreferrer">PSGC Cloud · John Joshua A. Lipio</a><small>Community-maintained JSON API used for geographic classifications. Verify critical data with official records.</small></div>
-          <div><span>ORIGINAL PUBLIC RECORDS</span><p><a href="https://psa.gov.ph/classification/psgc/" target="_blank" rel="noreferrer">Philippine Statistics Authority (PSA)</a><span> · </span><a href="https://namria.gov.ph/" target="_blank" rel="noreferrer">NAMRIA</a></p></div>
+          <div><span>BOUNDARY GEOMETRY · PSGC SNAPSHOT {boundarySources.version}</span><a href="https://github.com/bendlikeabamboo/barangay-boundaries-repository" target="_blank" rel="noreferrer">Manuel Balmeo · Barangay Boundaries Repository</a><small>Boundary polygons are derived from NAMRIA administrative shapefiles and enriched with PSA Philippine Standard Geographic Code (PSGC) records. Repository code: MIT.</small></div>
+          <div><span>LIVE PSGC LOOKUP</span><a href="https://psgc.cloud/" target="_blank" rel="noreferrer">PSGC Cloud · John Joshua A. Lipio</a><small>A community-maintained API used to look up geographic classifications.</small></div>
+          <div><span>PUBLIC RECORDS &amp; VERIFICATION</span><p><a href="https://psa.gov.ph/classification/psgc/" target="_blank" rel="noreferrer">Philippine Statistics Authority (PSA)</a><span> · </span><a href="https://namria.gov.ph/" target="_blank" rel="noreferrer">NAMRIA</a></p><small>For authoritative or legal use, confirm details with the responsible government agencies.</small></div>
         </div>
       </section>
     </div>}
     {!enteredAtlas && <section className="atlas-splash" aria-label="Philippine GeoBase intro">
       <div className="splash-grid">
+        <FontAwesomeIcon icon={faMapLocationDot} aria-hidden="true" />
         <span>PHILIPPINE ARCHIPELAGO</span>
-        <span>PSGC BOUNDARY ATLAS · 2023–2024</span>
       </div>
-      <div className="splash-copy"><p>A field guide to Philippine geography</p><h2>Philippine<br /><em>GeoBase</em></h2><span className="splash-beta">BETA · EXPERIMENTAL DATA</span><p className="splash-description">Browse administrative boundaries from region to barangay.</p><p className="splash-note">Boundary geometry: 2023 4Q NAMRIA/PSA snapshot</p>
+      <div className="splash-copy"><p>A field guide to Philippine geography</p><h2>Philippine<br /><em>GeoBase</em></h2><p className="splash-description">Browse administrative boundaries from region to barangay.</p><p className="splash-note">2023–2024 · PSA PSGC / NAMRIA / OCHA COD-AB</p>
         <div className="splash-actions">
-          <button className="splash-enter" disabled={loading} onClick={enterAtlas}>{loading ? 'Preparing the map…' : 'Explore the map'}<span>→</span></button>
-          <button className="splash-skip" type="button" disabled={loading} onClick={enterAtlas}>Skip introduction</button>
+          <button className="splash-enter" disabled={loading} onClick={enterAtlas}><span>{loading ? 'Preparing the map…' : 'Explore the map'}</span><FontAwesomeIcon icon={faArrowRight} aria-hidden="true" /></button>
+          <button className="splash-skip" type="button" disabled={loading} onClick={enterAtlas}><FontAwesomeIcon icon={faForwardStep} aria-hidden="true" /> Skip introduction</button>
         </div>
         {error && <small className="splash-error">{error}</small>}
-      </div>
-      <div className="splash-footer">
-        <span>REGION · PROVINCE · MUNICIPALITY · BARANGAY</span>
-        <span>PSA PSGC · NAMRIA · OCHA COD-AB</span>
       </div>
     </section>}
   </main>
